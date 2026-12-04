@@ -1,0 +1,39 @@
+name: Recover Wix portfolio PDFs
+on:
+  push:
+    paths: ['.github/workflows/recover-portfolio-pdfs.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate original PDFs
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, urllib.request
+          items=json.loads(r'''[{"url":"https://912f15b5-f007-4780-ba4c-0765aa2e7c81.filesusr.com/ugd/e1bbda_f7b661d406f94b1fb0dca8ab059e4ddf.pdf","path":"portfolio/pdfs/a-few-projects-2010.pdf"},{"url":"https://912f15b5-f007-4780-ba4c-0765aa2e7c81.filesusr.com/ugd/e1bbda_bb7d91810caa49deb2eaf9df6a3c6068.pdf","path":"portfolio/pdfs/early-work-2002-2007.pdf"},{"url":"https://912f15b5-f007-4780-ba4c-0765aa2e7c81.filesusr.com/ugd/e1bbda_a28d62f8e3b5403ba9e8a9cc6b19f945.pdf","path":"portfolio/pdfs/buzz-court-aia-award.pdf"},{"url":"https://912f15b5-f007-4780-ba4c-0765aa2e7c81.filesusr.com/ugd/e1bbda_a02cc564a3da436389954873758d8441.pdf","path":"portfolio/pdfs/buzz-court-award-2.pdf"},{"url":"https://912f15b5-f007-4780-ba4c-0765aa2e7c81.filesusr.com/ugd/e1bbda_7577a2a4d3ba47a8a8a9f5087b05d823.pdf","path":"portfolio/pdfs/buzz-court-award-3.pdf"},{"url":"https://912f15b5-f007-4780-ba4c-0765aa2e7c81.filesusr.com/ugd/e1bbda_5f8fdc9f53944569af1ed433e5f87b7f.pdf","path":"portfolio/pdfs/auburn-book.pdf"},{"url":"https://912f15b5-f007-4780-ba4c-0765aa2e7c81.filesusr.com/ugd/e1bbda_fc8354013dc749a5b44aa8daa62a4b96.pdf","path":"portfolio/pdfs/everlee-book.pdf"},{"url":"https://912f15b5-f007-4780-ba4c-0765aa2e7c81.filesusr.com/ugd/e1bbda_9bae451be82c42eab10bd9deb94d369f.pdf","path":"portfolio/pdfs/article.pdf"},{"url":"https://912f15b5-f007-4780-ba4c-0765aa2e7c81.filesusr.com/ugd/e1bbda_503321e3d0a2488c8891efaf0038f609.pdf","path":"portfolio/pdfs/leed-for-homes-certificates.pdf"},{"url":"https://912f15b5-f007-4780-ba4c-0765aa2e7c81.filesusr.com/ugd/e1bbda_75e12774155644fca611da376c613fee.pdf","path":"portfolio/pdfs/6044-la-prada.pdf"}]''')
+          for item in items:
+              req=urllib.request.Request(item["url"], headers={"User-Agent":"Mozilla/5.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as response: data=response.read()
+                  if not data.lstrip().startswith(b"%PDF-"):
+                      raise ValueError("Downloaded content is not a PDF")
+                  target=pathlib.Path(item["path"])
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+                  print(f"Recovered {target}: {len(data)} bytes")
+              except Exception as error:
+                  print(f"Could not recover {item['path']}: {error}")
+          PY
+      - name: Commit recovered PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio/pdfs
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive recovered original Wix portfolio PDFs"
+            git push
+          fi
