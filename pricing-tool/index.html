@@ -15,9 +15,8 @@
 *{box-sizing:border-box}body{margin:0}a{color:inherit}button,input{font:inherit}.top{background:var(--navy);color:white;border-bottom:3px solid var(--gold)}.nav{max-width:1200px;margin:auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:block;width:180px;flex-shrink:0}.brand img{display:block;width:100%;height:auto}.nav-links{display:flex;gap:22px;align-items:center;font-size:15px;font-weight:700}.nav-links a{text-decoration:none}.nav-links a:hover{text-decoration:underline;text-underline-offset:4px}.nav-links .call{border:1px solid #fff;padding:10px 15px}.nav-links a:focus-visible,.brand:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 main{max-width:1200px;margin:auto;padding:36px 28px 56px}h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-.035em;margin:0 0 10px;font-weight:700}h2{font-size:24px;letter-spacing:-.02em;margin:0 0 18px}.intro{margin-bottom:28px}.intro p{font-size:18px;color:var(--muted);line-height:1.5;margin:0}
 .panel{background:white;border:1px solid var(--line);border-top:3px solid var(--gold);padding:28px;box-shadow:0 4px 18px #1e2e5d08;margin-bottom:24px}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}.field{min-width:0}.field label:not(.choice),legend{font-size:16px;font-weight:700;color:var(--navy);padding:0;margin:0 0 10px;display:block}fieldset{padding:0;margin:0;border:0;min-width:0}.choices{display:flex;gap:7px;flex-wrap:wrap}.choice{position:relative;flex:1;min-width:0;cursor:pointer}.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.choice span{display:flex;justify-content:center;align-items:center;text-align:center;min-height:44px;padding:10px 8px;border:1px solid #b9c3d2;background:white;border-radius:3px;font-size:15px;font-weight:600;white-space:nowrap;transition:background .14s,border-color .14s,color .14s}.choice input:checked+span{background:var(--navy);color:white;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}.choice input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}.choice:hover span{border-color:var(--navy)}.hint{color:var(--muted);font-size:14px;margin:7px 0 0;line-height:1.4}.scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:6px}.area-fields{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:23px}.area-wrap{display:flex;align-items:center;position:relative}.area-wrap input{width:100%;min-height:48px;border-radius:3px;border:1px solid #b9c3d2;background:white;color:var(--navy);font-size:20px;font-weight:600;padding:10px 60px 10px 12px}.area-wrap input:focus{outline:2px solid var(--navy);outline-offset:2px}.area-wrap input:disabled{background:#f0f2f4;border-color:#d9dee5;color:#8a95a6;cursor:not-allowed}.area-wrap span{position:absolute;right:12px;color:var(--muted);font-size:14px;pointer-events:none}.area-wrap input[aria-invalid="true"]{border-color:#b93737}.error{color:#9f272c;font-size:14px;margin:8px 0 0}.roof{align-self:start}[hidden]{display:none!important}
-.results{padding:0;border-top:0;overflow:hidden}.results-head{padding:26px 28px;background:var(--navy);color:white;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.eyebrow{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e2e7f1;margin:0 0 7px}.range{font-weight:800;font-size:clamp(29px,4.5vw,48px);line-height:1.12;letter-spacing:-.03em;white-space:normal;margin:0;font-variant-numeric:tabular-nums}.mid{border-left:1px solid #ffffff4d;padding-left:24px}.mid output{display:block;font-size:27px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}.mid .eyebrow{font-size:12px}
-.breakdown{padding:25px 28px 20px}.breakdown h2{font-size:20px;margin-bottom:12px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:480px}th,td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:15px}thead th{color:var(--muted);font-size:13px;font-weight:700}tbody th{font-weight:700}td:nth-child(2),td:nth-child(3),td:nth-child(4),thead th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}tbody td:last-child{font-weight:700}tr.total-row{background:#f4faf0}tr.total-row th,tr.total-row td{font-size:17px;font-weight:800;border-bottom:0}.note{font-size:14px;color:var(--muted);line-height:1.5;margin:14px 0 0}.note strong{color:var(--navy)}.assumption{margin:14px 0 0;border-left:3px solid var(--gold);padding:8px 12px;background:#fbf8ef;color:var(--navy);line-height:1.5;font-size:14px}.footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}.footer a{text-underline-offset:3px}
-@media(max-width:760px){main{padding:26px 14px 40px}.nav{padding:13px 16px}.brand{width:143px}.nav-links{gap:12px;font-size:13px}.nav-links .call{display:none}.panel{padding:21px 16px}.inputs{grid-template-columns:1fr;gap:23px}.area-fields{grid-template-columns:1fr;gap:18px}.choice span{padding:10px 6px}.results{padding:0}.results-head{grid-template-columns:1fr;padding:23px 16px}.mid{border-left:0;border-top:1px solid #ffffff4d;padding:12px 0 0}.mid output{font-size:24px}.breakdown{padding:21px 16px}.range{font-size:clamp(26px,7vw,37px)}.footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.results{padding:0;border-top:0;overflow:hidden}.results-head{padding:26px 28px;background:var(--navy);color:white}.eyebrow{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e2e7f1;margin:0 0 7px}.range{font-weight:800;font-size:clamp(29px,4.5vw,48px);line-height:1.12;letter-spacing:-.03em;white-space:normal;margin:0;font-variant-numeric:tabular-nums}.summary-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:24px 28px;gap:0}.metric{min-width:0;padding:0 20px;border-left:1px solid var(--line)}.metric:first-child{padding-left:0;border:0}.metric:last-child{padding-right:0}.metric-label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin:0 0 6px}.metric output{display:block;font-size:clamp(23px,3vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.2;font-variant-numeric:tabular-nums}.note{font-size:14px;color:var(--muted);line-height:1.5;margin:0;padding:0 28px 20px}.footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}.footer a{text-underline-offset:3px}
+@media(max-width:760px){main{padding:26px 14px 40px}.nav{padding:13px 16px}.brand{width:143px}.nav-links{gap:12px;font-size:13px}.nav-links .call{display:none}.panel{padding:21px 16px}.inputs{grid-template-columns:1fr;gap:23px}.area-fields{grid-template-columns:1fr;gap:18px}.choice span{padding:10px 6px}.results{padding:0}.results-head{padding:23px 16px}.summary-metrics{padding:20px 16px;gap:0}.metric{padding:0 10px}.metric-label{font-size:12px}.metric output{font-size:clamp(18px,4.8vw,26px)}.note{padding:0 16px 20px}.range{font-size:clamp(26px,7vw,37px)}.footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -39,29 +38,34 @@ main{max-width:1200px;margin:auto;padding:36px 28px 56px}h1{font-size:clamp(32px
 </div></div>
 <p id="validation" class="error" role="status" hidden></p></form>
 </section>
-<section class="panel results" aria-labelledby="result-label">
-<div class="results-head" aria-live="polite"><div><p id="result-label" class="eyebrow">Estimated project price range</p><p class="range" id="range">—</p></div><div class="mid"><p class="eyebrow">Base estimate</p><output id="estimate">—</output></div></div>
-<div class="breakdown"><h2>Project cost breakdown</h2><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Area (sq ft)</th><th scope="col">Pricing complexity</th><th scope="col">Estimated price</th></tr></thead><tbody>
-<tr><th scope="row">House</th><td id="house-sf">—</td><td id="house-complexity">—</td><td id="house-price">—</td></tr>
-<tr id="adu-row"><th scope="row" id="adu-label">ADU</th><td id="adu-sf">—</td><td id="adu-complexity">—</td><td id="adu-price">—</td></tr>
-<tr id="garage-row"><th scope="row" id="garage-label">Garage</th><td id="garage-sf">—</td><td id="garage-complexity">—</td><td id="garage-price">—</td></tr>
-<tr class="total-row"><th scope="row">Total project</th><td id="total-sf">—</td><td>—</td><td id="total-price">—</td></tr>
-</tbody></table></div>
-<p id="roof-note" class="assumption" hidden>Roof deck selected: $42,000 allowance included in the house estimate.</p>
-<p class="note"><strong>Preliminary estimate:</strong> Pricing is based on five Heyday Build example projects, using size and complexity. The range is the base estimate ±10%, rounded outward to $1,000. Attached and detached selections are priced the same by component. This is a budget orientation tool, not a fixed-price contract or a project-specific quote.</p>
-</div></section>
+<section class="panel results" aria-labelledby="result-label" aria-live="polite">
+<div class="results-head"><p id="result-label" class="eyebrow">Total project estimated price range</p><p class="range" id="range">—</p></div>
+<div class="summary-metrics">
+<div class="metric"><span class="metric-label">Total project size</span><output id="total-sf">—</output></div>
+<div class="metric"><span class="metric-label">Price per square foot</span><output id="price-sf">—</output></div>
+<div class="metric"><span class="metric-label">Price range</span><output id="range-percent">—</output></div>
+</div>
+<p class="note">Preliminary estimate based on Heyday Build example projects. Price per square foot is based on the midpoint before rounding. This is a budget orientation tool, not a fixed-price contract.</p>
+</section>
 <footer class="footer"><span>Heyday Build</span><a href="/pricing/">View actual project pricing examples</a></footer>
 </main>
 <script>
 'use strict';
-const BASE=610267.4499213754, AREA_EXP=0.5303227388215207, COMPLEXITY_EXP=0.44238205105924766, RANGE=0.10, ROOF_DECK=42000;
+const BASE=610267.4499213754, AREA_EXP=0.5303227388215207, COMPLEXITY_EXP=0.44238205105924766, ROOF_DECK=42000;
 function complexityFactor(c){return Math.pow(1+Math.max(0,c),COMPLEXITY_EXP)}
 function dwellingPrice(area,c){return area>0?BASE*Math.pow(area/2000,AREA_EXP)*complexityFactor(c):0}
 function garagePrice(area,c){return area>0?area*275*complexityFactor(Math.max(0,c-1)):0}
+function rangeFactors(complexity,area){
+  const c=Math.min(5,Math.max(0,complexity)),a=Math.min(3500,Math.max(1200,area));
+  const complexityRange=0.10+0.15*Math.log1p(c)/Math.log(6);
+  const areaRange=0.10+0.15*Math.log(a/1200)/Math.log(3500/1200);
+  return {complexityRange,areaRange,range:(complexityRange+areaRange)/2};
+}
 function calculateProject({houseArea,aduArea,garageArea,complexity,twoStory,roof=false}){
   const houseComplexity=Math.max(0,complexity-(twoStory ? 0.5 : 0)),garageComplexity=Math.max(0,complexity-1);
   const house=dwellingPrice(houseArea,houseComplexity)+(twoStory&&roof?ROOF_DECK:0),adu=dwellingPrice(aduArea,complexity),garage=garagePrice(garageArea,complexity),total=house+adu+garage;
-  return{houseComplexity,garageComplexity,house,adu,garage,total,area:houseArea+aduArea+garageArea,low:Math.floor(total*(1-RANGE)/1000)*1000,high:Math.ceil(total*(1+RANGE)/1000)*1000};
+  const area=houseArea+aduArea+garageArea,{range}=rangeFactors(complexity,area);
+  return{houseComplexity,garageComplexity,house,adu,garage,total,area,range,priceSF:total/area,low:Math.floor(total*(1-range)/1000)*1000,high:Math.ceil(total*(1+range)/1000)*1000};
 }
 const form=document.getElementById('calculator'), byId=id=>document.getElementById(id);
 const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0,minimumFractionDigits:0});
@@ -71,20 +75,17 @@ const set=(id,value)=>{byId(id).textContent=value};
 function update(){
   const complexity=Number(radio('complexity')),twoStory=radio('story')==='two',aduType=radio('adu'),garageType=radio('garage');
   const roof=twoStory&&radio('roof')==='yes';
-  byId('roof-field').hidden=!twoStory;byId('roof-note').hidden=!roof;
+  byId('roof-field').hidden=!twoStory;
   byId('adu-area').disabled=aduType==='none';byId('garage-area').disabled=garageType==='none';
-  byId('adu-row').hidden=aduType==='none';byId('garage-row').hidden=garageType==='none';
   const inputs=[['house-area','house',true],['adu-area','ADU',aduType!=='none'],['garage-area','garage',garageType!=='none']];
   const errors=[];const areas=inputs.map(([id,label,enabled])=>{const el=byId(id),n=el.valueAsNumber;const valid=!enabled||(Number.isFinite(n)&&n>0);el.setAttribute('aria-invalid',String(!valid));if(!valid)errors.push(label);return enabled&&valid?n:0;});
-  if(errors.length){byId('validation').hidden=false;set('validation','Enter a positive area for '+errors.join(', ')+'.');['range','estimate','house-sf','house-complexity','house-price','adu-sf','adu-complexity','adu-price','garage-sf','garage-complexity','garage-price','total-sf','total-price'].forEach(id=>set(id,'—'));return}
+  if(errors.length){byId('validation').hidden=false;set('validation','Enter a positive area for '+errors.join(', ')+'.');['range','total-sf','price-sf','range-percent'].forEach(id=>set(id,'—'));return}
   byId('validation').hidden=true;
   const [houseArea,aduArea,garageArea]=areas;
   const r=calculateProject({houseArea,aduArea,garageArea,complexity,twoStory,roof});
-  set('range',money.format(r.low)+' – '+money.format(r.high));set('estimate',money.format(r.total));
-  set('house-sf',number.format(houseArea));set('house-complexity',number.format(r.houseComplexity));set('house-price',money.format(r.house));
-  set('adu-label',aduType==='attached'?'Attached ADU':'Detached ADU');set('adu-sf',number.format(aduArea));set('adu-complexity',number.format(complexity));set('adu-price',money.format(r.adu));
-  set('garage-label',garageType==='attached'?'Attached garage':'Detached garage');set('garage-sf',number.format(garageArea));set('garage-complexity',number.format(r.garageComplexity));set('garage-price',money.format(r.garage));
-  set('total-sf',number.format(r.area));set('total-price',money.format(r.total));
+  set('range',money.format(r.low)+' – '+money.format(r.high));
+  set('total-sf',number.format(r.area)+' sf');set('price-sf',money.format(r.priceSF)+'/sf');
+  set('range-percent','±'+number.format(r.range*100)+'%');
 }
 form.addEventListener('input',update);form.addEventListener('change',update);form.addEventListener('submit',e=>e.preventDefault());update();
 </script>
