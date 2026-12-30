@@ -31,7 +31,7 @@ main{max-width:1200px;margin:auto;padding:36px 28px 56px}h1{font-size:clamp(32px
 <fieldset class="field"><legend>Garage</legend><div class="choices"><label class="choice"><input type="radio" name="garage" value="attached"><span>Attached</span></label><label class="choice"><input type="radio" name="garage" value="detached"><span>Detached</span></label><label class="choice"><input type="radio" name="garage" value="none" checked><span>None</span></label></div></fieldset>
 <fieldset class="field"><legend>ADU</legend><div class="choices"><label class="choice"><input type="radio" name="adu" value="attached"><span>Attached</span></label><label class="choice"><input type="radio" name="adu" value="detached"><span>Detached</span></label><label class="choice"><input type="radio" name="adu" value="none" checked><span>None</span></label></div></fieldset>
 <fieldset class="field"><legend>House</legend><div class="choices"><label class="choice"><input type="radio" name="story" value="one" checked><span>One story</span></label><label class="choice"><input type="radio" name="story" value="two"><span>Two story</span></label></div></fieldset>
-<fieldset class="field roof" id="roof-field" hidden><legend>Roof deck?</legend><div class="choices"><label class="choice"><input type="radio" name="roof" value="yes"><span>Yes</span></label><label class="choice"><input type="radio" name="roof" value="no" checked><span>No</span></label></div><p class="hint">Roof deck pricing is not included in this estimate.</p></fieldset>
+<fieldset class="field roof" id="roof-field" hidden><legend>Roof deck?</legend><div class="choices"><label class="choice"><input type="radio" name="roof" value="yes"><span>Yes</span></label><label class="choice"><input type="radio" name="roof" value="no" checked><span>No</span></label></div><p class="hint">Adds a $42,000 roof deck allowance.</p></fieldset>
 <div class="area-fields">
 <div class="field"><label for="house-area">Area of house</label><div class="area-wrap"><input id="house-area" name="houseArea" type="number" inputmode="decimal" min="1" step="any" value="2000" required><span>sq ft</span></div><p class="hint">Exclude garage and ADU areas.</p></div>
 <div class="field"><label for="adu-area">Area of ADU</label><div class="area-wrap"><input id="adu-area" name="aduArea" type="number" inputmode="decimal" min="1" step="any" placeholder="0" disabled><span>sq ft</span></div></div>
@@ -47,20 +47,20 @@ main{max-width:1200px;margin:auto;padding:36px 28px 56px}h1{font-size:clamp(32px
 <tr id="garage-row"><th scope="row" id="garage-label">Garage</th><td id="garage-sf">—</td><td id="garage-complexity">—</td><td id="garage-price">—</td></tr>
 <tr class="total-row"><th scope="row">Total project</th><td id="total-sf">—</td><td>—</td><td id="total-price">—</td></tr>
 </tbody></table></div>
-<p id="roof-note" class="assumption" hidden>Roof deck selected. No separate roof deck cost is included; this feature requires project-specific pricing.</p>
+<p id="roof-note" class="assumption" hidden>Roof deck selected: $42,000 allowance included in the house estimate.</p>
 <p class="note"><strong>Preliminary estimate:</strong> Pricing is based on five Heyday Build example projects, using size and complexity. The range is the base estimate ±10%, rounded outward to $1,000. Attached and detached selections are priced the same by component. This is a budget orientation tool, not a fixed-price contract or a project-specific quote.</p>
 </div></section>
 <footer class="footer"><span>Heyday Build</span><a href="/pricing/">View actual project pricing examples</a></footer>
 </main>
 <script>
 'use strict';
-const BASE=610267.4499213754, AREA_EXP=0.5303227388215207, COMPLEXITY_EXP=0.44238205105924766, RANGE=0.10;
+const BASE=610267.4499213754, AREA_EXP=0.5303227388215207, COMPLEXITY_EXP=0.44238205105924766, RANGE=0.10, ROOF_DECK=42000;
 function complexityFactor(c){return Math.pow(1+Math.max(0,c),COMPLEXITY_EXP)}
 function dwellingPrice(area,c){return area>0?BASE*Math.pow(area/2000,AREA_EXP)*complexityFactor(c):0}
 function garagePrice(area,c){return area>0?area*275*complexityFactor(Math.max(0,c-1)):0}
-function calculateProject({houseArea,aduArea,garageArea,complexity,twoStory}){
+function calculateProject({houseArea,aduArea,garageArea,complexity,twoStory,roof=false}){
   const houseComplexity=Math.max(0,complexity-(twoStory ? 0.5 : 0)),garageComplexity=Math.max(0,complexity-1);
-  const house=dwellingPrice(houseArea,houseComplexity),adu=dwellingPrice(aduArea,complexity),garage=garagePrice(garageArea,complexity),total=house+adu+garage;
+  const house=dwellingPrice(houseArea,houseComplexity)+(twoStory&&roof?ROOF_DECK:0),adu=dwellingPrice(aduArea,complexity),garage=garagePrice(garageArea,complexity),total=house+adu+garage;
   return{houseComplexity,garageComplexity,house,adu,garage,total,area:houseArea+aduArea+garageArea,low:Math.floor(total*(1-RANGE)/1000)*1000,high:Math.ceil(total*(1+RANGE)/1000)*1000};
 }
 const form=document.getElementById('calculator'), byId=id=>document.getElementById(id);
@@ -79,7 +79,7 @@ function update(){
   if(errors.length){byId('validation').hidden=false;set('validation','Enter a positive area for '+errors.join(', ')+'.');['range','estimate','house-sf','house-complexity','house-price','adu-sf','adu-complexity','adu-price','garage-sf','garage-complexity','garage-price','total-sf','total-price'].forEach(id=>set(id,'—'));return}
   byId('validation').hidden=true;
   const [houseArea,aduArea,garageArea]=areas;
-  const r=calculateProject({houseArea,aduArea,garageArea,complexity,twoStory});
+  const r=calculateProject({houseArea,aduArea,garageArea,complexity,twoStory,roof});
   set('range',money.format(r.low)+' – '+money.format(r.high));set('estimate',money.format(r.total));
   set('house-sf',number.format(houseArea));set('house-complexity',number.format(r.houseComplexity));set('house-price',money.format(r.house));
   set('adu-label',aduType==='attached'?'Attached ADU':'Detached ADU');set('adu-sf',number.format(aduArea));set('adu-complexity',number.format(complexity));set('adu-price',money.format(r.adu));
