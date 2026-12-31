@@ -1,0 +1,16 @@
+# Heyday Build
+
+> Local custom homebuilder specializing in Eaton Fire rebuilds in Altadena, Los Angeles County, California 91001. Actual fixed-price contracts and a preliminary project pricing calculator. Call 323-309-2041.
+
+## Pricing resources
+- [Actual project pricing](https://heyday.build/pricing/): Five actual project contracts, project scope, areas and cost per square foot.
+- [Pricing tool](https://heyday.build/pricing-tool/): Preliminary project range based on house, garage, ADU, roof deck, size and complexity. Valid for Altadena fire rebuilds; not a contract quote.
+- [Pricing methodology](https://heyday.build/pricing-methodology/): Base nonlinear equation, separate scope rules, graphs, data and logarithmic planning ranges of ±10% to ±18%.
+
+## Company and service area
+- [Home](https://heyday.build/): Heyday Build.
+- [About](https://heyday.build/who-we-are.html): Local team and founder.
+- [Rebuild process](https://heyday.build/what-we-do.html): Planning, design, permitting, construction and warranty.
+- [FAQ](https://heyday.build/faq.html): Common fire rebuild questions.
+- [Service area](https://heyday.build/service-area/): Altadena, California 91001.
+- [Contact](https://heyday.build/contact/): Consultation and phone number.

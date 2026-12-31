@@ -1,13 +1,85 @@
 {
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!(?:|index\\.html|who-we-are\\.html|what-we-do\\.html|faq\\.html|pricing|pricing/|pricing/index\\.html|pricing-tool|pricing-tool/|pricing-tool/index\\.html|pricing-methodology|pricing-methodology/|pricing-methodology/index\\.html|contact|contact/|contact/index\\.html|service-area|service-area/|service-area/index\\.html|robots\\.txt|sitemap\\.xml|llms\\.txt|styles\\.css|public-resources\\.css|pricing/style\\.css|pricing/app\\.js|pricing/photos/3070-ewing-front-and-garage\\.webp|pricing/photos/3070-ewing-rear-terrace\\.webp|pricing/photos/3070-ewing-entry\\.webp|pricing/photos/3070-ewing-overhead\\.webp|pricing/photos/3268-dabney-front-exterior\\.webp|pricing/photos/3268-dabney-north-side\\.webp|pricing/photos/3268-dabney-rear-exterior\\.webp|pricing/photos/3268-dabney-adu\\.webp|pricing/photos/1007-marcheta-front-exterior\\.webp|pricing/photos/1007-marcheta-covered-patio\\.webp|pricing/photos/1007-marcheta-garage\\.webp|pricing/photos/1007-marcheta-overhead\\.webp|pricing/photos/3072-ewing-upper-terrace-and-garden\\.webp|pricing/photos/3072-ewing-garden-patio\\.webp|pricing/photos/3072-ewing-upper-terrace\\.webp|pricing/photos/3072-ewing-garden-exterior\\.webp|pricing/photos/255-loma-alta-exterior-rendering-t-1\\.webp|pricing/photos/255-loma-alta-floor-plan-a-1-0\\.webp|images/heyday-build-logo\\.svg|images/heyday-family\\.png|images/construction-plans\\.jpg|images/completed-home\\.jpg|images/indoor-outdoor-home\\.jpg|images/home-interior\\.jpg)$).*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/who-we-are.html",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/who-we-are.html",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html",
+      "permanent": true
+    },
+    {
+      "source": "/faq/",
+      "destination": "/faq.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/pricing/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/",
+      "destination": "/pricing/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery",
+      "destination": "/pricing/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/",
+      "destination": "/pricing/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ewing-ave-single-story-altadena/",
+      "destination": "/pricing/#ewing3070",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ewing-ave-two-story-altadena/",
+      "destination": "/pricing/#ewing3072",
+      "permanent": true
+    },
+    {
+      "source": "/projects/marcheta-street-altadena/",
+      "destination": "/pricing/#marchetta",
+      "permanent": true
+    },
+    {
+      "source": "/projects/e-loma-alta-dr-altadena/",
+      "destination": "/pricing/#loma",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap/",
+      "destination": "/sitemap.xml",
+      "permanent": true
     }
   ]
 }

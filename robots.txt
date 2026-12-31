@@ -1,0 +1,5 @@
+# Public marketing pages are eligible for indexing. Other routes retain X-Robots-Tag noindex, nofollow.
+User-agent: *
+Allow: /
+
+Sitemap: https://heyday.build/sitemap.xml

@@ -47,3 +47,7 @@
 
 .intro p + p{margin-top:1em}
 .intro p strong{font-weight:700}
+
+.project-photos>img{display:block;width:100%;height:auto;aspect-ratio:1.76;object-fit:contain;background:#fff}.project-photos.two-photos>img{height:20cqw;aspect-ratio:auto}.pricing-resource-links a{font-weight:700;text-underline-offset:4px}.project-name{margin:0}.seo-footer{display:block}
+
+.seo-footer{background:#23372c;color:#fff;padding:22px 24px;font-size:14px;line-height:1.65}.seo-footer-inner{max-width:1200px;margin:auto;display:flex;gap:16px 30px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.seo-footer nav{display:flex;flex-wrap:wrap;gap:5px 9px}.seo-footer a{color:inherit;text-underline-offset:3px}.seo-resources a{font-weight:700;text-underline-offset:3px}.seo-resources{padding:48px 0}
